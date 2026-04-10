@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Ingreso de Vehículo";
+}
+
+<div class="container mt-4" style="font-family: 'Inter', Arial, sans-serif;">
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* ENCABEZADO *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow-sm"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h4 class="fw-bold mb-1">Registro de Entrada</h4>
+            <p class="mb-0 opacity-75" style="font-size: 0.85rem;">
+                Control de ingreso de vehículos
+            </p>
+        </div>
+
+        @* TARJETA *@
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+
+                <form asp-action="RegistrarIngreso" method="post">
+
+                    @* INPUT *@
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="font-size: 0.85rem; color: #4a5568;">
+                            Placa del vehículo
+                        </label>
+
+                        <input type="text"
+                               name="placa"
+                               class="form-control rounded-pill px-3"
+                               placeholder="Ej: ABC123"
+                               style="font-size: 0.9rem;"
+                               required />
+                    </div>
+
+                    @* BOTÓN *@
+                    <div class="d-grid">
+                        <button type="submit"
+                                class="btn rounded-pill fw-bold shadow-sm"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); color: white; font-size: 0.9rem; border: none;">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>
+                            Registrar Entrada
+                        </button>
+                    </div>
+                </form>
+
+                @* MENSAJES *@
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success mt-3 text-center rounded-3">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger mt-3 text-center rounded-3">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                @* BOTÓN VOLVER *@
+                <div class="mt-4 pt-3 border-top text-center">
+                    <a asp-controller="Home" asp-action="AdminDashboard"
+                           class="btn btn-light rounded-pill px-4 shadow-sm"
+                           style="border: 1px solid #e2e8f0; font-size: 0.85rem; font-weight: 600;">
+                        ← Volver al Panel
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

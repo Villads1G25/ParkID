@@ -1,0 +1,76 @@
+﻿@model ParkID.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalles del Vehículo";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Crear/Editar *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Información del Vehículo</h3>
+            <p class="mb-0" style="font-size: 13px;">Datos registrados en el sistema</p>
+        </div>
+
+        @* Tarjeta de Consulta *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                
+                @* Campo Placa *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Número de Placa</label>
+                    <div class="p-2 px-3 rounded-pill fw-bold text-center"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 16px; letter-spacing: 1px;">
+                        @Model.Placa
+                    </div>
+                </div>
+                
+                @* Campo Tipo *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Categoría</label>
+                    <div class="p-2 px-3 rounded-pill text-center"
+                         style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #6f42c1; font-weight: 500;">
+                        @Model.TipoVehiculo
+                    </div>
+                </div>
+
+                @* Campo Usuario (Solo visible para Admin) *@
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Registrado por:</label>
+                        <div class="p-2 px-3 rounded-4"
+                             style="background-color: #fffaf0; border: 1px solid #feebc8; font-size: 12px; color: #7b341e; word-break: break-all;">
+                            <i class="fas fa-user-circle me-1"></i> @Model.UsuarioLogueado
+                        </div>
+                    </div>
+                }
+
+                @* Estado del Vehículo (Opcional, para dar mejor vista) *@
+                <div class="text-center mt-4">
+                    <span class="badge rounded-pill px-4 py-2" style="background-color: #c6f6d5; color: #22543d; font-size: 11px;">
+                        <i class="fas fa-check-circle"></i> VEHÍCULO ACTIVO
+                    </span>
+                </div>
+
+                @* Botón de Volver con estilo uniforme *@
+                <div class="mt-4 pt-2 border-top text-center">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4 shadow-sm"
+                           style="border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #4a5568;">
+                        ← Regresar a la lista
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID del Registro: #@Model.IdVehiculo | ParkID @DateTime.Now.Year
+        </p>
+    </div>
+</div>

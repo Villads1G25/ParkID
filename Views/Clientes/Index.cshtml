@@ -1,0 +1,128 @@
+﻿@model IEnumerable<ParkID.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Gestión de Clientes";
+    bool esAdmin = User.Identity.Name == "admin@parqueadero.com" || User.IsInRole("Admin");
+}
+
+<div class="container mt-4" style="font-family: 'Inter', Arial, sans-serif;">
+    
+    @* --- BOTÓN VOLVER (Estilo Tarifa) --- *@
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="AdminDashboard" class="text-decoration-none text-muted fw-bold d-inline-flex align-items-center back-link" style="font-size: 0.9rem;">
+            <i class="bi bi-arrow-left-circle-fill me-2 fs-5"></i> VOLVER AL PANEL
+        </a>
+    </div>
+
+    @* --- ENCABEZADO SLIM (Estilo Dashboard) --- *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="p-3 text-white rounded-4 shadow-sm" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+                <div class="d-flex justify-content-between align-items-center ps-2">
+                    <div>
+                        <h4 class="fw-bold mb-1">Directorio de Clientes</h4>
+                        <p class="mb-0 opacity-75" style="font-size: 0.9rem;">
+                            <i class="bi bi-people-fill me-1"></i> 
+                            @(esAdmin ? "Panel de control administrativo de usuarios" : "Tu información de perfil registrada")
+                        </p>
+                    </div>
+                    @if (esAdmin)
+                    {
+                        <div class="text-end me-2 d-none d-md-block">
+                            <span class="badge rounded-pill bg-white text-primary px-3 py-2 fw-bold shadow-sm" style="font-size: 0.7rem;">
+                                ADMIN MODE
+                            </span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* --- BOTÓN DE REGISTRO --- *@
+    <div class="d-flex justify-content-end mb-3">
+        @if (esAdmin || !Model.Any())
+        {
+            <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold d-flex align-items-center" style="background-color: #6f42c1; border: none; font-size: 0.9rem;">
+                <i class="bi bi-person-plus-fill me-2"></i> Registrar Cliente
+            </a>
+        }
+    </div>
+
+    @* --- TABLA ESTILIZADA --- *@
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">
+                        <th class="ps-4">Cliente / Documento</th>
+                        <th>Contacto</th>
+                        <th>Empresa / Local</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="border-bottom">
+                            <td class="ps-4">
+                                <div class="fw-bold text-dark" style="font-size: 1rem;">@item.NombreCompleto</div>
+                                <span class="badge bg-light text-primary border rounded-pill px-2 py-1 fw-normal" style="font-size: 0.75rem;">
+                                    @item.TipoDocumento: @item.Documento
+                                </span>
+                            </td>
+
+                            <td>
+                                <div style="font-size: 0.9rem;" class="text-dark">@item.Correo</div>
+                                <div class="small text-muted"><i class="bi bi-telephone me-1"></i>@item.Telefono</div>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-white text-dark border rounded-pill px-3 py-2 shadow-sm fw-normal" style="font-size: 0.85rem;">
+                                    <i class="bi bi-building me-1 text-primary"></i> 
+                                    @(item.Empresa != null ? item.Empresa.NombreEmpresa : "Sin Empresa")
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                @* Acciones Unificadas (Ver, Editar, Eliminar) *@
+                                <a asp-action="Details" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm fw-medium" style="font-size: 0.85rem;">
+                                    Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 shadow-sm ms-1 fw-medium" style="font-size: 0.85rem;">
+                                    Editar
+                                </a>
+                                @if (esAdmin)
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm ms-1 fw-medium" style="font-size: 0.85rem;">
+                                        Eliminar
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-person-x text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
+            <p class="text-muted mt-2">No hay información de cliente para mostrar.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .back-link {
+        transition: all 0.2s ease;
+        opacity: 0.8;
+    }
+    .back-link:hover {
+        opacity: 1;
+        color: #3a8dff !important;
+        transform: translateX(-3px);
+    }
+</style>

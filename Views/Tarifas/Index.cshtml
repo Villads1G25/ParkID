@@ -1,0 +1,99 @@
+﻿@model IEnumerable<ParkID.Models.Tarifa>
+
+@{
+    ViewData["Title"] = "Gestión de Tarifas";
+}
+
+<div class="container mt-4" style="font-family: 'Inter', Arial, sans-serif;">
+    
+    @* --- BOTÓN VOLVER --- *@
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="AdminDashboard" class="text-decoration-none text-muted fw-bold d-inline-flex align-items-center back-link" style="font-size: 0.9rem;">
+            <i class="bi bi-arrow-left-circle-fill me-2 fs-5"></i> VOLVER AL PANEL
+        </a>
+    </div>
+
+    @* Encabezado con Degradado (Ajuste de letra un poco más grande) *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="p-3 text-white rounded-4 shadow-sm" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+                <div class="ps-2">
+                    @* Aumentamos ligeramente el tamaño del título *@
+                    <h4 class="fw-bold mb-1">Gestión de Tarifas</h4>
+                    <p class="mb-0 opacity-75" style="font-size: 0.9rem;">Configura los precios y planes de membresía para el parqueadero</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Botón de Nueva Tarifa *@
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold d-flex align-items-center" style="background-color: #6f42c1; border: none; font-size: 0.9rem;">
+            <i class="bi bi-plus-lg me-2"></i> Nueva Tarifa
+        </a>
+    </div>
+
+    @* Tabla Estilizada con fuente ajustada *@
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    @* Encabezados un poco más legibles *@
+                    <tr class="text-muted text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">
+                        <th class="ps-4">Plan / Membresía</th>
+                        <th>Tipo de Vehículo</th>
+                        <th>Valor Mensual</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="border-bottom">
+                            <td class="ps-4">
+                                @* Nombre del plan aumentado a 1rem *@
+                                <span class="fw-bold text-dark" style="font-size: 1rem;">@item.TipoMembresia</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-primary border rounded-pill px-3 py-2 fw-normal" style="font-size: 0.85rem;">
+                                    @item.TipoVehiculo
+                                </span>
+                            </td>
+                            <td class="fw-bold text-success" style="font-size: 1rem;">
+                                @item.Valor.ToString("C0")
+                            </td>
+                            <td class="text-center">
+                                @* Botones de acción aumentados a 0.85rem *@
+                                <a asp-action="Details" asp-route-id="@item.IdTarifa" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm fw-medium" style="font-size: 0.85rem;">
+                                    Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.IdTarifa" class="btn btn-sm btn-outline-warning rounded-pill px-3 shadow-sm ms-1 fw-medium" style="font-size: 0.85rem;">
+                                    Editar
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.IdTarifa" class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm ms-1 fw-medium" style="font-size: 0.85rem;">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .back-link {
+        transition: all 0.2s ease;
+        opacity: 0.8;
+    }
+    .back-link:hover {
+        opacity: 1;
+        color: #3a8dff !important;
+        transform: translateX(-3px);
+    }
+    /* Mejora el renderizado de la fuente */
+    body {
+        -webkit-font-smoothing: antialiased;
+    }
+</style>

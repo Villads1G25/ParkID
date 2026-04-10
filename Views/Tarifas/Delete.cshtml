@@ -1,0 +1,61 @@
+﻿@model ParkID.Models.Tarifa
+
+@{
+    ViewData["Title"] = "Eliminar Tarifa";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID (Azul a Púrpura) *@
+        <div class="p-4 mb-4 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 20px !important; padding-bottom: 20px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 22px;">Eliminar Tarifa</h3>
+            <p class="mb-0" style="font-size: 14px;">¿Confirmas que deseas retirar este precio del sistema?</p>
+        </div>
+
+        @* Tarjeta de Advertencia *@
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="card-body p-4 text-center">
+                @* Icono de alerta grande *@
+                <i class="bi bi-exclamation-triangle-fill text-danger mb-3" style="font-size: 3.5rem; opacity: 0.9;"></i>
+                <h5 class="fw-bold mb-2" style="color: #2d3748;">¿Confirmar eliminación?</h5>
+                <p class="text-muted small mb-4">Esta configuración de cobro dejará de estar disponible para nuevas membresías.</p>
+
+                @* Resumen de la Tarifa a eliminar (Estilo Alerta Roja) *@
+                <div class="p-3 mb-4 rounded-4 shadow-sm" style="background-color: #fff5f5; border: 1px solid #feb2b2;">
+                    <h4 class="fw-bold mb-1 text-danger" style="font-size: 20px;">
+                        $@String.Format("{0:N0}", Model.Valor)
+                    </h4>
+                    <div class="small text-muted fw-bold text-uppercase" style="letter-spacing: 0.5px;">
+                        @Model.TipoVehiculo — @Model.TipoMembresia
+                    </div>
+                </div>
+
+                @* Formulario de acción *@
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="IdTarifa" />
+                    
+                    @* Botón de Eliminación con degradado rojo intenso *@
+                    <button type="submit" class="btn btn-danger w-100 rounded-pill py-2 fw-bold shadow mb-3"
+                            style="background: linear-gradient(135deg, #f56565, #dc3545); border: none; font-size: 15px; transition: 0.3s;">
+                        <i class="bi bi-trash3-fill me-2"></i>Eliminar Tarifa Permanentemente
+                    </button>
+                    
+                    @* Botón de Cancelación uniforme *@
+                    <a asp-action="Index" class="btn btn-light w-100 rounded-pill py-2 fw-bold text-muted border shadow-sm"
+                           style="background-color: #f8fafc; font-size: 14px; border: 1px solid #e2e8f0 !important;">
+                        No, mantener configuración
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        @* Footer informativo *@
+        <div class="text-center mt-4">
+            <small class="text-muted" style="font-size: 10px;">
+                ID de Configuración: #@Model.IdTarifa | ParkID 2026
+            </small>
+        </div>
+    </div>
+</div>

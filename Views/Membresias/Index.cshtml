@@ -1,0 +1,143 @@
+﻿@model IEnumerable<ParkID.Models.Membresia>
+
+@{
+    ViewData["Title"] = "Gestión de Membresías";
+    bool esAdmin = User.Identity.Name == "admin@parqueadero.com" || User.IsInRole("Admin");
+    var hoy = DateTime.Now;
+}
+
+<div class="container mt-4" style="font-family: 'Inter', Arial, sans-serif;">
+
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="AdminDashboard"
+               class="text-decoration-none text-muted fw-bold d-inline-flex align-items-center back-link"
+               style="font-size: 0.9rem;">
+            <i class="bi bi-arrow-left-circle-fill me-2 fs-5"></i> VOLVER AL PANEL
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="p-3 text-white rounded-4 shadow-sm"
+                 style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+                <div class="d-flex justify-content-between align-items-center ps-2">
+                    <div>
+                        <h4 class="fw-bold mb-1">Gestión de Membresías</h4>
+                        <p class="mb-0 opacity-75" style="font-size: 0.9rem;">
+                            @(esAdmin ? "Panel de Control de Administrador" : "Mis planes de acceso registrados")
+                        </p>
+                    </div>
+                    <div class="text-end me-2 d-none d-md-block">
+                        <p class="mb-0 small opacity-75" style="font-size: 0.8rem;">
+                            <i class="bi bi-calendar3 me-1"></i> @hoy.ToString("dd/MM/yyyy")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-controller="Membresias" asp-action="Create"
+               class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold d-flex align-items-center"
+               style="background-color: #6f42c1; border: none; font-size: 0.9rem;">
+            <i class="bi bi-plus-lg me-2"></i> Nueva Membresía
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted text-uppercase" style="font-size: 0.8rem;">
+                        @if (esAdmin)
+                        {
+                            <th class="ps-4">Propietario</th>
+                        }
+                        <th>Plan</th>
+                        <th>Valor Pagado</th>
+                        <th>Vigencia</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        bool estaVencida = item.FechaFin < hoy;
+
+                        <tr>
+                            @if (esAdmin)
+                            {
+                                <td class="ps-4">@item.UsuarioLogueado</td>
+                            }
+
+                            <td>
+                                <strong>@item.Tarifa?.TipoVehiculo</strong><br />
+                                <small>@item.Tarifa?.TipoMembresia</small>
+                            </td>
+
+                            <td>
+                                <span class="fw-bold text-success">
+                                    @{
+                                        decimal totalCalculado = 0;
+                                        if (item.Tarifa != null)
+                                        {
+                                            int diasHabiles = 0;
+                                            DateTime inicio = item.FechaInicio.Date;
+                                            DateTime fin = item.FechaFin.Date;
+
+                                            for (DateTime date = inicio; date <= fin; date = date.AddDays(1))
+                                            {
+                                                if (date.DayOfWeek != DayOfWeek.Saturday && date.DayOfWeek != DayOfWeek.Sunday)
+                                                {
+                                                    diasHabiles++;
+                                                }
+                                            }
+
+                                            string tipo = item.Tarifa.TipoMembresia.ToLower();
+                                            if (tipo.Contains("dia") || tipo.Contains("día"))
+                                            {
+                                                totalCalculado = (decimal)item.Tarifa.Valor * diasHabiles;
+                                            }
+                                            else
+                                            {
+                                                totalCalculado = (decimal)item.Tarifa.Valor;
+                                            }
+                                        }
+                                    }
+                                    @totalCalculado.ToString("C0")
+                                </span>
+                            </td>
+
+                            <td>
+                                <div>@item.FechaFin.ToString("dd/MM/yyyy")</div>
+                                <small class="text-muted">Inicio: @item.FechaInicio.ToString("dd/MM/yyyy")</small>
+                            </td>
+
+                            <td>
+                                <span class="badge @(estaVencida ? "bg-light text-danger" : "bg-light text-success") border rounded-pill px-3 py-2">
+                                    @(estaVencida ? "Vencido" : "Activo")
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@item.IdMembresia"
+                                   class="btn btn-sm btn-outline-primary rounded-pill">Ver</a>
+
+                                @if (esAdmin)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.IdMembresia"
+                                       class="btn btn-sm btn-outline-warning rounded-pill">Editar</a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.IdMembresia"
+                                       class="btn btn-sm btn-outline-danger rounded-pill">Eliminar</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

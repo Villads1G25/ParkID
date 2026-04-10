@@ -1,0 +1,80 @@
+﻿@model ParkID.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Editar Vehículo";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado y con ancho máximo igual a Crear *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado (estilo Crear) *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); height: auto; padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Editar Vehículo</h3>
+            <p class="mb-0" style="font-size: 13px;">Actualiza los datos del vehículo placa @Model.Placa</p>
+        </div>
+
+        @* Tarjeta del formulario (estilo Crear) *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    
+                    @* Campos ocultos obligatorios para la edición *@
+                    <input type="hidden" asp-for="IdVehiculo" />
+                    <input type="hidden" asp-for="IdCliente" />
+                    @* IMPORTANTE: Es buena práctica mantener el UsuarioLogueado original
+                      o podrías poner un select si el admin debe cambiar el dueño.
+                      Por ahora, lo mantenemos oculto para no perder el dueño.
+                    *@
+                    <input type="hidden" asp-for="UsuarioLogueado" />
+
+                    @* Campo Placa (estilo Crear) *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Placa" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Placa</label>
+                        <input asp-for="Placa" class="form-control rounded-pill px-3 py-2"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px;" />
+                        <span asp-validation-for="Placa" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Campo Tipo de Vehículo (estilo Crear) *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TipoVehiculo" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Tipo de Vehículo</label>
+                        <select asp-for="TipoVehiculo" class="form-select rounded-pill px-3 py-2"
+                                style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px; color: #718096;">
+                            <option value="" disabled>Seleccione un tipo...</option>
+                            <option value="Automóvil">Automóvil</option>
+                            <option value="Motocicleta">Motocicleta</option>
+                            <option value="Camioneta">Camioneta</option>
+                            <option value="Camión">Camión</option>
+                        </select>
+                        <span asp-validation-for="TipoVehiculo" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Botón de Guardar Cambios (estilo Crear) *@
+                    <div class="form-group mt-4 text-center">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 shadow-sm w-100"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; font-weight: bold; font-size: 14px;">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+
+                @* Enlace para volver (estilo Crear) *@
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="text-decoration-none fw-bold" style="color: #6f42c1; font-size: 0.85rem;">
+                        ← Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

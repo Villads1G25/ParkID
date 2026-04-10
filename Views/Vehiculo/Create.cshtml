@@ -1,0 +1,111 @@
+﻿@model ParkID.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Crear Vehículo";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Crear Vehículo</h3>
+            <p class="mb-0" style="font-size: 13px;">Registra un nuevo vehículo en ParkID</p>
+        </div>
+
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    
+                    @* Campo Placa / Serial *@
+                    <div id="placaContainer" class="form-group mb-3">
+                        <label id="labelPlaca" asp-for="Placa" class="form-label fw-bold"
+                               style="color: #4a5568; font-size: 13px;">
+                            Placa
+                        </label>
+
+                        <input asp-for="Placa" id="placaInput"
+                               class="form-control rounded-pill px-3"
+                               placeholder="Ej: ABC123"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px;" />
+
+                        <span asp-validation-for="Placa" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Tipo de Vehículo *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TipoVehiculo" class="form-label fw-bold"
+                               style="color: #4a5568; font-size: 13px;">
+                            Tipo de Vehículo
+                        </label>
+
+                        <select asp-for="TipoVehiculo" id="TipoVehiculo"
+                                class="form-select rounded-pill px-3"
+                                style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px;">
+                            <option value="" selected disabled>Seleccione un tipo...</option>
+                            <option value="Automóvil">Automóvil</option>
+                            <option value="Motocicleta">Motocicleta</option>
+                            <option value="Bicicleta">Bicicleta</option>
+                            <option value="MotoElectrica">MotoElectrica</option>
+                            <option value="Scooter">Scooter</option>
+                        </select>
+
+                        <span asp-validation-for="TipoVehiculo" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Botón *@
+                    <div class="form-group mt-4 text-center">
+                        <button type="submit"
+                                class="btn btn-primary rounded-pill py-2 shadow-sm w-100"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; font-weight: bold;">
+                            Guardar Vehículo
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a asp-action="Index"
+                           class="text-decoration-none fw-bold"
+                           style="color: #6f42c1; font-size: 0.85rem;">
+                        ← Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const tipoVehiculo = document.getElementById("TipoVehiculo");
+        const placaInput = document.getElementById("placaInput");
+        const labelPlaca = document.getElementById("labelPlaca");
+
+        function actualizarCampo() {
+            const tipo = tipoVehiculo.value.toLowerCase();
+
+            if (
+                tipo.includes("bicicleta") ||
+                tipo.includes("scooter") ||
+                tipo.includes("electrica")
+            ) {
+                labelPlaca.innerText = "Serial del Eco-Vehículo";
+                placaInput.placeholder = "Ej: ABC123XYZ";
+            } else {
+                labelPlaca.innerText = "Placa";
+                placaInput.placeholder = "Ej: ABC123";
+            }
+        }
+
+        tipoVehiculo.addEventListener("change", actualizarCampo);
+
+        window.onload = actualizarCampo;
+    </script>
+}

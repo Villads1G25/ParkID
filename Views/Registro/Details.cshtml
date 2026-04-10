@@ -1,0 +1,86 @@
+﻿@model ParkID.Models.Registro
+
+@{
+    ViewData["Title"] = "Detalles del Registro";
+    var hoy = DateTime.Now;
+    bool enParqueadero = Model != null && Model.FechaSalida == null;
+}
+
+<div class="container mt-4" style="font-family: Arial, sans-serif;">
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Información del Registro</h3>
+            <p class="mb-0" style="font-size: 13px;">Datos registrados en ParkID</p>
+        </div>
+
+        @* Tarjeta Principal *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd;">
+            <div class="card-body p-4">
+                
+                @* Vehículo *@
+                <div class="mb-4">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Vehículo</label>
+                    <div class="p-3 rounded-4 fw-bold text-center shadow-sm" style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748;">
+                        <i class="bi bi-car-front-fill me-2 text-primary"></i>
+                        @Model.Vehiculo.Placa
+                        <div class="mt-1 small opacity-75">
+                            @Model.Vehiculo.TipoVehiculo
+                        </div>
+                    </div>
+                </div>
+                
+                @* Puesto *@
+                <div class="mb-4">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Puesto Asignado</label>
+                    <div class="p-3 rounded-4 shadow-sm" style="background-color: #fffaf0; border: 1px solid #feebc8; font-size: 13px; color: #7b341e;">
+                        <i class="bi bi-geo-alt-fill me-1"></i> @Model.Puesto.CodigoPuesto
+                    </div>
+                </div>
+                
+                @* Fechas *@
+                <div class="row mb-4 text-center">
+                    <div class="col-6 border-end">
+                        <label class="form-label fw-bold d-block" style="color: #4a5568; font-size: 12px;">Fecha Entrada</label>
+                        <div class="p-2 rounded-pill shadow-sm" style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px;">
+                            @Model.FechaEntrada.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-bold d-block" style="color: #4a5568; font-size: 12px;">Fecha Salida</label>
+                        <div class="p-2 rounded-pill shadow-sm" style="background-color: @(enParqueadero ? "#fff5f5" : "#f0fff4"); border: 1px solid @(enParqueadero ? "#feb2b2" : "#9ae6b4"); color: @(enParqueadero ? "#c53030" : "#2f855a"); font-size: 13px; font-weight: 700;">
+                            @(Model.FechaSalida != null
+                                ? Model.FechaSalida.Value.ToString("dd/MM/yyyy HH:mm")
+                                : "Aún en parqueadero")
+                        </div>
+                    </div>
+                </div>
+
+                @* Estado *@
+                <div class="text-center mb-3">
+                    @if (enParqueadero)
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #fed7d7; color: #822727; border: 1px solid #feb2b2;">
+                            <i class="bi bi-car-front-fill me-1"></i> EN PARQUEADERO
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4;">
+                            <i class="bi bi-check-circle-fill me-1"></i> FINALIZADO
+                        </span>
+                    }
+                </div>
+
+                @* Botón Volver *@
+                <div class="mt-4 pt-3 border-top text-center">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-5 shadow-sm" style="border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600;">
+                        ← Regresar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@model ParkID.Models.Registro
+
+@{
+    ViewData["Title"] = "Eliminar Registro";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    <div style="max-width: 420px; margin: 0 auto;">
+
+        @* Encabezado Compacto *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h4 class="fw-bold mb-0" style="font-size: 18px;">Eliminar Registro</h4>
+            <p class="mb-0 opacity-75" style="font-size: 12px;">Confirmación de eliminación del historial</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-4 text-center">
+                
+                @* Ícono *@
+                <div class="mb-2">
+                    <i class="bi bi-exclamation-circle-fill text-danger" style="font-size: 2.2rem; opacity: 0.9;"></i>
+                </div>
+                
+                <h5 class="fw-bold mb-1" style="color: #2d3748;">¿Seguro que deseas eliminarlo?</h5>
+                <p class="text-muted mb-4" style="font-size: 13px;">Esta acción no se puede deshacer.</p>
+
+                @* Resumen del Registro *@
+                <div class="p-3 mb-4 rounded-4 text-start" style="background-color: #f8fafc; border: 1px solid #edf2f7;">
+                    
+                    <div class="text-center mb-2">
+                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill fw-bold" style="font-size: 14px;">
+                            <i class="bi bi-car-front-fill me-1"></i>
+                            @Model.Vehiculo?.Placa - @Model.Vehiculo?.TipoVehiculo
+                        </span>
+                    </div>
+
+                    <div class="pt-2 border-top" style="font-size: 12px; color: #4a5568;">
+                        <div class="d-flex justify-content-between mb-1">
+                            <strong>Puesto:</strong> <span>@Model.Puesto?.CodigoPuesto</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <strong>Entrada:</strong> <span>@Model.FechaEntrada.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <strong>Salida:</strong>
+                            <span>
+                                @(Model.FechaSalida != null
+                                    ? Model.FechaSalida.Value.ToString("dd/MM/yyyy HH:mm")
+                                    : "Aún en parqueadero")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="IdRegistro" />
+                    
+                    <button type="submit" class="btn btn-danger w-100 rounded-pill py-2 fw-bold shadow-sm mb-2"
+                            style="background: linear-gradient(135deg, #f56565, #e53e3e); border: none; font-size: 14px;">
+                        Confirmar Eliminación
+                    </button>
+                    
+                    <a asp-action="Index" class="btn btn-link w-100 text-decoration-none fw-bold text-muted"
+                           style="font-size: 13px;">
+                        Cancelar y volver
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <small class="text-muted" style="font-size: 11px;">
+                Ref: #@Model.IdRegistro | ParkID 2026
+            </small>
+        </div>
+    </div>
+</div>

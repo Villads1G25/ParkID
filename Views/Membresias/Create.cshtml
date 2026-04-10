@@ -1,0 +1,111 @@
+﻿@model ParkID.Models.Membresia
+
+@{
+    ViewData["Title"] = "Nueva Membresía";
+}
+
+<div class="container mt-4" style="font-family: Arial, sans-serif;">
+    <div style="max-width: 500px; margin: 0 auto;">
+
+        <div class="p-3 mb-3 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Adquirir Membresía</h3>
+            <p class="mb-0" style="font-size: 13px;">Selecciona el plan y las fechas de acceso</p>
+        </div>
+
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <input type="hidden" name="Estado" value="Activo" />
+
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold small text-muted">PLAN DE MEMBRESÍA</label>
+                        <select asp-for="IdTarifa" id="selectorTarifa" class="form-select rounded-pill px-3 shadow-sm" asp-items="ViewBag.IdTarifa" required>
+                            <option value="" selected disabled>-- Selecciona un plan disponible --</option>
+                        </select>
+                    </div>
+
+                    @* Cuadro de Precio Dinámico *@
+                    <div id="contenedorPrecio" class="p-3 mb-4 rounded-4 text-center shadow-sm" style="background: #f0f7ff; border: 2px dashed #3a8dff; display: none;">
+                        <span class="text-muted d-block small fw-bold">VALOR TOTAL</span>
+                        <h2 id="displayPrecio" class="fw-bold mb-0 text-primary">$ 0</h2>
+                        <small id="infoDias" class="badge rounded-pill bg-white text-primary border shadow-sm mt-2 px-3 py-1"></small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold small text-muted">FECHA INICIO</label>
+                            <input asp-for="FechaInicio" id="fechaInicio" class="form-control rounded-pill px-3" type="date" required value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold small text-muted">FECHA FIN</label>
+                            <input asp-for="FechaFin" id="fechaFin" class="form-control rounded-pill px-3" type="date" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary rounded-pill py-2 shadow w-100 fw-bold mt-3" style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; height: 50px;">
+                        PROCESAR REGISTRO <i class="bi bi-arrow-right-circle ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function contarDiasHabiles(f1, f2) {
+            let inicio = new Date(f1 + 'T00:00:00');
+            let fin = new Date(f2 + 'T00:00:00');
+            let count = 0;
+            if (isNaN(inicio) || isNaN(fin) || inicio > fin) return 0;
+
+            let actual = new Date(inicio);
+            while (actual <= fin) {
+                let dia = actual.getDay();
+                if (dia !== 0 && dia !== 6) { // 0=Dom, 6=Sab
+                    count++;
+                }
+                actual.setDate(actual.getDate() + 1);
+            }
+            return count;
+        }
+
+        function actualizarPrecio() {
+            const sel = document.getElementById('selectorTarifa');
+            const f1 = document.getElementById('fechaInicio').value;
+            const f2 = document.getElementById('fechaFin').value;
+            
+            if (sel.selectedIndex <= 0) return;
+
+            const texto = sel.options[sel.selectedIndex].text;
+            // Extraer precio del texto "( $20000 )"
+            const match = texto.match(/\$(\d+)/);
+            
+            if (match) {
+                const precioBase = parseInt(match[1]);
+                const display = document.getElementById('displayPrecio');
+                const info = document.getElementById('infoDias');
+                document.getElementById('contenedorPrecio').style.display = 'block';
+
+                // Verificamos si el plan es por DÍA
+                const esDia = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes("dia");
+
+                if (esDia && f1 && f2) {
+                    const dias = contarDiasHabiles(f1, f2);
+                    const total = precioBase * dias;
+                    display.innerText = "$ " + total.toLocaleString('es-CO');
+                    info.innerText = dias + " días hábiles (L-V)";
+                } else {
+                    display.innerText = "$ " + precioBase.toLocaleString('es-CO');
+                    info.innerText = "Tarifa Fija";
+                }
+            }
+        }
+
+        document.getElementById('selectorTarifa').addEventListener('change', actualizarPrecio);
+        document.getElementById('fechaInicio').addEventListener('change', actualizarPrecio);
+        document.getElementById('fechaFin').addEventListener('change', actualizarPrecio);
+    </script>
+}

@@ -1,0 +1,104 @@
+﻿@model ParkID.Models.Membresia
+
+@{
+    ViewData["Title"] = "Renovar Plan";
+}
+<div class="container mt-4" style="font-family: Arial, sans-serif;">
+    <div style="max-width: 500px; margin: 0 auto;">
+
+        <div class="mb-3">
+            <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted fw-bold d-inline-flex align-items-center back-link" style="font-size: 0.9rem;">
+                <i class="bi bi-arrow-left-circle-fill me-2 fs-5"></i> VOLVER AL PANEL
+            </a>
+        </div>
+
+        <div class="p-3 mb-3 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Renovación de Plan</h3>
+            <p class="mb-0" style="font-size: 13px;">Vehículo: <b>@ViewBag.PlacaVehiculo (@ViewBag.TipoVehiculo)</b></p>
+        </div>
+
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4">
+                <form asp-action="ConfirmarPago" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold small text-muted">PLAN SELECCIONADO</label>
+                        <select asp-for="IdTarifa" id="selectorTarifa" class="form-select rounded-pill px-3 shadow-sm" asp-items="ViewBag.IdTarifa" required style="height: 45px; font-size: 14px; border: 1px solid #6f42c1;">
+                        </select>
+                        <small class="text-primary fw-bold mt-1 d-block" style="font-size: 11px;">
+                            <i class="bi bi-info-circle-fill"></i> Hemos preseleccionado tu plan actual.
+                        </small>
+                    </div>
+
+                    <div id="contenedorPrecio" class="p-3 mb-4 rounded-4 text-center shadow-sm" style="background: #f0f7ff; border: 2px dashed #3a8dff;">
+                        <span class="text-muted d-block small fw-bold">VALOR A PAGAR</span>
+                        <h2 id="displayPrecio" class="fw-bold mb-0 text-primary">$ 0</h2>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold small text-muted">FECHA INICIO</label>
+                            <input name="fechaInicio" asp-for="FechaInicio" id="fechaInicio" class="form-control rounded-pill px-3" type="date" required value="@ViewBag.SugerenciaInicio" style="font-size: 13px; height: 40px;" />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold small text-muted">FECHA FIN</label>
+                            <input name="fechaFin" asp-for="FechaFin" id="fechaFin" class="form-control rounded-pill px-3" type="date" required style="font-size: 13px; height: 40px;" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn text-white rounded-pill py-2 shadow w-100 fw-bold mt-3" style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; height: 50px;">
+                        RENOVAR Y PAGAR AHORA <i class="bi bi-credit-card-fill ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function actualizarPrecio() {
+            const sel = document.getElementById('selectorTarifa');
+            const f1 = document.getElementById("fechaInicio").value;
+            const f2 = document.getElementById("fechaFin").value;
+
+            if (sel.selectedIndex < 0) return;
+            const texto = sel.options[sel.selectedIndex].text;
+            const match = texto.match(/\$(\d+)/);
+            
+            if (match) {
+                const precioBase = parseInt(match[1]);
+                const nombrePlan = texto.toLowerCase();
+                let total = precioBase;
+
+                if (nombrePlan.includes("dia") && f1 && f2) {
+                    const inicio = new Date(f1 + 'T00:00:00');
+                    const fin = new Date(f2 + 'T00:00:00');
+                    let dias = 0;
+                    if (inicio <= fin) {
+                        let actual = new Date(inicio);
+                        while (actual <= fin) {
+                            let d = actual.getDay();
+                            if (d !== 0 && d !== 6) dias++;
+                            actual.setDate(actual.getDate() + 1);
+                        }
+                    }
+                    total = dias * precioBase;
+                }
+
+                document.getElementById('displayPrecio').innerText = "$ " + total.toLocaleString('es-CO');
+            }
+        }
+        window.onload = actualizarPrecio;
+        document.getElementById('selectorTarifa').addEventListener('change', actualizarPrecio);
+        document.getElementById('fechaInicio').addEventListener('change', actualizarPrecio);
+        document.getElementById('fechaFin').addEventListener('change', actualizarPrecio);
+    </script>
+}
+
+<style>
+    .back-link { transition: all 0.2s ease; opacity: 0.8; }
+    .back-link:hover { opacity: 1; color: #3a8dff !important; transform: translateX(-3px); }
+    .form-select:focus { border-color: #6f42c1; box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25); }
+</style>

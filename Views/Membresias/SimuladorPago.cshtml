@@ -1,0 +1,92 @@
+﻿@model ParkID.Models.Tarifa
+
+@{
+    ViewData["Title"] = "Pasarela de Pago";
+    var precioBase = Model?.Valor ?? 0;
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+                    <h5 class="mb-0 fw-bold">Pago Seguro ParkID</h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div>
+                            <small class="text-muted d-block">Plan Seleccionado</small>
+                            <h6 class="fw-bold">@ViewBag.NombreMembresia</h6>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-muted d-block">Total a Pagar</small>
+                            <h4 id="totalMostrar" class="text-primary fw-bold">$ 0</h4>
+                        </div>
+                    </div>
+
+                    <form asp-controller="Membresias" asp-action="ConfirmarPago" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="idTarifa" value="@ViewBag.IdTarifa" />
+
+                        <div class="mb-3">
+                            <label class="small fw-bold">FECHA INICIO</label>
+                            <input type="date" id="f1" name="fechaInicio" class="form-control" required
+                                   value="@(((DateTime)ViewBag.F1).ToString("yyyy-MM-dd"))" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small fw-bold">FECHA FIN</label>
+                            <input type="date" id="f2" name="fechaFin" class="form-control" required
+                                   value="@(((DateTime)ViewBag.F2).ToString("yyyy-MM-dd"))" />
+                        </div>
+
+                        <div class="alert alert-info small py-2">
+                            <i class="bi bi-info-circle me-2"></i> Se cobrarán solo los días hábiles (L-V).
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-pill mt-2 shadow-sm">
+                            CONFIRMAR PAGO <i class="bi bi-credit-card ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const f1V = document.getElementById("f1").value;
+        const f2V = document.getElementById("f2").value;
+        if (!f1V || !f2V) return;
+
+        const inicio = new Date(f1V + 'T00:00:00');
+        const fin = new Date(f2V + 'T00:00:00');
+        let dias = 0;
+
+        if (inicio <= fin) {
+            let actual = new Date(inicio);
+            while (actual <= fin) {
+                let d = actual.getDay();
+                if (d !== 0 && d !== 6) dias++;
+                actual.setDate(actual.getDate() + 1);
+            }
+        }
+
+        const precio = @precioBase;
+        const nombrePlan = "@ViewBag.NombreMembresia".toLowerCase();
+        
+        // CORRECCIÓN: Si el plan NO es por día, el total es solo el precio base
+        let total = precio;
+        if (nombrePlan.includes("dia")) {
+            total = dias * precio;
+        }
+
+        document.getElementById("totalMostrar").innerText = "$ " + total.toLocaleString('es-CO');
+    }
+
+    document.getElementById("f1").addEventListener("change", calcular);
+    document.getElementById("f2").addEventListener("change", calcular);
+    window.onload = calcular;
+</script>

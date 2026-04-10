@@ -1,0 +1,102 @@
+﻿@model ParkID.Models.Cliente
+
+@{
+    ViewData["Title"] = "Registro de Perfil";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    @* Contenedor centrado idéntico al de Empresas (450px) *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Registro de Cliente</h3>
+            <p class="mb-0" style="font-size: 13px;">Vincula tu información personal al sistema ParkID</p>
+        </div>
+
+        @* Tarjeta del formulario con bordes suaves *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    @* Resumen de errores *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    
+                    @* Nombre Completo *@
+                    <div class="form-group mb-3">
+                        <label asp-for="NombreCompleto" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Nombre Completo</label>
+                        <input asp-for="NombreCompleto" class="form-control rounded-pill px-3" placeholder="Ej: Juan Pérez"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px; font-size: 13px;" />
+                        <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        @* Tipo de Documento *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="TipoDocumento" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Tipo Doc.</label>
+                            <select asp-for="TipoDocumento" class="form-select rounded-pill px-3"
+                                    style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px; font-size: 12px;">
+                                <option value="Cédula Ciudadanía">Cédula Ciudadanía</option>
+                                <option value="Cédula Extranjería">Cédula Extranjería</option>
+                                <option value="Pasaporte">Pasaporte</option>
+                                <option value="PPT (Permiso de Protección Temporal)">PPT (Permiso Protección Temporal)</option>
+                                <option value="NIT">NIT</option>
+                            </select>
+                        </div>
+                        @* Número de Documento *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Documento" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">N° Documento</label>
+                            <input asp-for="Documento" class="form-control rounded-pill px-3" placeholder="12345678"
+                                   style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px; font-size: 13px;" />
+                        </div>
+                    </div>
+
+                    @* Correo (Solo Lectura) *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Correo" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Correo Electrónico</label>
+                        <input asp-for="Correo" class="form-control rounded-pill px-3" value="@User.Identity.Name" readonly
+                               style="background-color: #e9ecef; border: 1px solid #cbd5e0; height: 38px; font-size: 13px; color: #6c757d;" />
+                    </div>
+
+                    @* Teléfono *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Telefono" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control rounded-pill px-3" placeholder="3001234567"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 38px; font-size: 13px;" />
+                    </div>
+
+                    @* SELECCIÓN DE EMPRESA (Borde destacado azul) *@
+                    <div class="form-group mb-4">
+                        <label asp-for="IdEmpresa" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Empresa / Local / Oficina</label>
+                        <select asp-for="IdEmpresa" class="form-select rounded-pill px-3" asp-items="ViewBag.IdEmpresa"
+                                style="background-color: #f0f4f8; border: 2px solid #3a8dff; height: 40px; font-size: 13px;">
+                            <option value="">-- Selecciona tu Empresa --</option>
+                        </select>
+                        <span asp-validation-for="IdEmpresa" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Botón de Enviar (Estilo Píldora ParkID) *@
+                    <div class="form-group mt-4 text-center">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 shadow-sm w-100"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; font-weight: bold; font-size: 14px;">
+                            Completar Registro
+                        </button>
+                    </div>
+                </form>
+
+                @* Enlace para volver *@
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="text-decoration-none fw-bold" style="color: #6f42c1; font-size: 0.85rem;">
+                        ← Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

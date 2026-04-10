@@ -1,0 +1,88 @@
+﻿@model ParkID.Models.Puesto
+
+@{
+    ViewData["Title"] = "Editar Puesto";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado y con ancho máximo igual a Empresas/Vehículos *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado (Estilo exacto al ejemplo) *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); height: auto; padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Editar Puesto</h3>
+            <p class="mb-0" style="font-size: 13px;">Actualizando la celda: @Model.CodigoPuesto</p>
+        </div>
+
+        @* Tarjeta del formulario *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    
+                    @* Campo oculto obligatorio *@
+                    <input type="hidden" asp-for="IdPuesto" />
+
+                    @* Campo Código del Puesto *@
+                    <div class="form-group mb-3">
+                        <label asp-for="CodigoPuesto" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Código del Puesto</label>
+                        <input asp-for="CodigoPuesto" class="form-control rounded-pill px-3 py-2"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px;" />
+                        <span asp-validation-for="CodigoPuesto" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Campo Zona *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Zona" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Zona / Ubicación</label>
+                        <input asp-for="Zona" class="form-control rounded-pill px-3 py-2"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px;" />
+                        <span asp-validation-for="Zona" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo Tipo de Vehículo *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TipoVehiculo" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Tipo de Vehículo Permitido</label>
+                        <input asp-for="TipoVehiculo" class="form-control rounded-pill px-3 py-2"
+                               style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px;" />
+                        <span asp-validation-for="TipoVehiculo" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo Estado del Puesto *@
+                    <div class="form-group mb-3">
+                        <label asp-for="EstadoPuesto" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Estado Actual</label>
+                        <select asp-for="EstadoPuesto" class="form-select rounded-pill px-3 py-2"
+                                style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; height: 38px;">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Ocupado">Ocupado</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+                        <span asp-validation-for="EstadoPuesto" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Botón de Guardar Cambios *@
+                    <div class="form-group mt-4 text-center">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 shadow-sm w-100"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; font-weight: bold; font-size: 14px;">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+
+                @* Enlace para volver *@
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="text-decoration-none fw-bold" style="color: #6f42c1; font-size: 0.85rem;">
+                        ← Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

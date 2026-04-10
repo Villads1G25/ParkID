@@ -1,0 +1,88 @@
+﻿@model ParkID.Models.Tarifa
+
+@{
+    ViewData["Title"] = "Configurar Nueva Tarifa";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    @* Contenedor centrado idéntico al de Empresa *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Nueva Tarifa</h3>
+            <p class="mb-0" style="font-size: 13px;">Configura un nuevo plan de cobro en el sistema</p>
+        </div>
+
+        @* Tarjeta del formulario *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    
+                    @* Campo Tipo de Vehículo *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TipoVehiculo" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Tipo de Vehículo</label>
+                        <select asp-for="TipoVehiculo" class="form-control rounded-pill ps-4"
+                                style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 42px; font-size: 13px; appearance: auto;">
+                            <option value="">-- Seleccione Vehículo --</option>
+                            <option value="Automóvil">Automóvil</option>
+                            <option value="Motocicleta">Motocicleta</option>
+                            <option value="Bicicleta">Bicicleta</option>
+                            <option value="MotoElectrica">MotoElectrica</option>
+                            <option value="Scooter">Scooter</option>
+                        </select>
+                        <span asp-validation-for="TipoVehiculo" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo Nombre del Plan (AHORA DESPLEGABLE) *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TipoMembresia" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Duración del Plan</label>
+                        <select asp-for="TipoMembresia" class="form-control rounded-pill ps-4"
+                                style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 42px; font-size: 13px; appearance: auto;">
+                            <option value="">-- Seleccione Duración --</option>
+                            <option value="Por días">Por días</option>
+                            <option value="Mensual">Mensual</option>
+                            <option value="Trimestral">Trimestral</option>
+                            <option value="Semestral">Semestral</option>
+                        </select>
+                        <span asp-validation-for="TipoMembresia" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Campo Valor *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Valor" class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Valor del Servicio</label>
+                        <div class="input-group">
+                            <span class="input-group-text rounded-start-pill ps-3" style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px;">$</span>
+                            <input asp-for="Valor" class="form-control rounded-end-pill px-3" placeholder="0.00" type="number"
+                                   style="background-color: #f8fafc; border: 1px solid #e2e8f0; height: 42px; font-size: 13px;" />
+                        </div>
+                        <span asp-validation-for="Valor" class="text-danger small"></span>
+                    </div>
+                    
+                    @* Botón de Guardar *@
+                    <div class="form-group mt-4 text-center">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 shadow-sm w-100"
+                                style="background: linear-gradient(135deg, #3a8dff, #6f42c1); border: none; font-weight: bold; font-size: 14px;">
+                            Guardar Tarifa
+                        </button>
+                    </div>
+                </form>
+
+                @* Enlace para volver *@
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="text-decoration-none fw-bold" style="color: #6f42c1; font-size: 0.85rem;">
+                        ← Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

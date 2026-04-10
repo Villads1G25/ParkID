@@ -1,0 +1,99 @@
+﻿@model ParkID.Models.Membresia
+
+@{
+    ViewData["Title"] = "Cancelar Membresía";
+}
+
+<div class="container mt-4" style="font-family: Arial, sans-serif;">
+    <div style="max-width: 500px; margin: 0 auto;">
+
+        @* --- ÚNICO CAMBIO: BOTÓN VOLVER ARRIBA --- *@
+        <div class="mb-3">
+            <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted fw-bold d-inline-flex align-items-center back-link" style="font-size: 0.9rem;">
+                <i class="bi bi-arrow-left-circle-fill me-2 fs-5"></i> VOLVER AL PANEL
+            </a>
+        </div>
+
+        @* Encabezado con tu Degradado *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Cancelar Membresía</h3>
+            <p class="mb-0" style="font-size: 13px;">Confirma la baja de tu plan actual</p>
+        </div>
+
+        @* Tarjeta de Contenido (Mantenida idéntica) *@
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4">
+                
+                @* Cuadro de Advertencia *@
+                <div class="p-3 mb-4 rounded-4 shadow-sm" style="background: #fff5f5; border: 2px dashed #f87171;">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-exclamation-octagon-fill text-danger me-2"></i>
+                        <span class="fw-bold text-danger small">ADVERTENCIA IMPORTANTE</span>
+                    </div>
+                    <ul class="ps-3 mb-0 text-muted" style="font-size: 13px; list-style-type: square;">
+                        <li class="mb-1">Perderás acceso a tu zona reservada.</li>
+                        <li class="mb-1">No habrá reembolsos por días restantes.</li>
+                        <li>Tu estado cambiará a <b>Cancelado</b>.</li>
+                    </ul>
+                </div>
+
+                @* Alerta de Texto Plano *@
+                <p class="text-center fw-bold" style="color: #e11d48; font-size: 12px; border-bottom: 1px solid #fee2e2; padding-bottom: 15px;">
+                    ESTA ACCIÓN NO ELIMINA TUS DATOS, SOLO DETIENE EL SERVICIO.
+                </p>
+
+                <form asp-action="ConfirmarCancelacion" method="post">
+                    <input type="hidden" name="IdMembresia" value="@Model.IdMembresia" />
+                    
+                    @* Checkbox Estilizado *@
+                    <div class="form-check mb-4 p-3 border-0 rounded-4 shadow-sm d-flex align-items-center" style="background: #f8fafc;">
+                        <input class="form-check-input ms-0 me-3 shadow-sm" type="checkbox" id="confirmCheck" required style="width: 20px; height: 20px; cursor: pointer; border-radius: 6px;">
+                        <label class="form-check-label text-muted" for="confirmCheck" style="font-size: 12px; line-height: 1.4; cursor: pointer;">
+                            Confirmo que he leído las consecuencias y deseo proceder con la cancelación de mi plan.
+                        </label>
+                    </div>
+
+                    @* Botones *@
+                    <div class="d-flex flex-column gap-2">
+                        <button type="submit" class="btn text-white rounded-pill py-2 shadow fw-bold w-100" style="background: #f87171; border: none; height: 45px; font-size: 14px;">
+                            SÍ, CANCELAR MI PLAN <i class="bi bi-x-circle-fill ms-2"></i>
+                        </button>
+                        
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-light rounded-pill py-2 w-100 fw-bold border-0" style="font-size: 13px; color: #6b7280; background: #f1f5f9;">
+                            MANTENER MI MEMBRESÍA
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @* Footer con tu estilo *@
+        <p class="text-center mt-4 text-muted" style="font-size: 11px; letter-spacing: 1px;">
+            PARKID &copy; 2026 - SISTEMA DE GESTIÓN
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Efecto back-link solicitado */
+    .back-link {
+        transition: all 0.2s ease;
+        opacity: 0.8;
+    }
+    .back-link:hover {
+        opacity: 1;
+        color: #3a8dff !important;
+        transform: translateX(-3px);
+    }
+
+    .form-check-input:checked {
+        background-color: #6f42c1 !important;
+        border-color: #6f42c1 !important;
+    }
+    
+    .btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+        transition: 0.2s;
+    }
+</style>

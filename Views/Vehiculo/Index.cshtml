@@ -1,0 +1,84 @@
+﻿@model IEnumerable<ParkID.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Gestión de Vehículos";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+    
+    @* --- AGREGADO: BOTÓN VOLVER AL PANEL --- *@
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-secondary fw-bold small">
+            <i class="bi bi-arrow-left-circle-fill me-1"></i> VOLVER AL PANEL
+        </a>
+    </div>
+    @* --------------------------------------- *@
+
+    <div class="p-4 mb-4 text-white rounded-4 shadow" style="background: linear-gradient(135deg, #3a8dff, #6f42c1);">
+        <h3 class="fw-bold mb-1">Gestión de Vehículos</h3>
+        <p class="mb-0">@(User.IsInRole("Admin") ? "Panel de Control de Administrador" : "Administra tus vehículos registrados")</p>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm" style="background-color: #6f42c1; border: none;">
+            + Nuevo Vehículo
+        </a>
+    </div>
+
+    <div class="card border-0 shadow rounded-4 overflow-hidden">
+        <table class="table align-middle mb-0">
+            <thead class="bg-light">
+                <tr class="text-muted small text-uppercase">
+                    <th class="ps-4">Placa</th>
+                    <th>Tipo</th>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <th>Propietario</th>
+                    }
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="border-bottom">
+                        <td class="ps-4 fw-bold">@item.Placa</td>
+                        <td>
+                            <span class="badge bg-light text-primary border rounded-pill px-3">
+                                @* AGREGADO: Icono según el tipo *@
+                                @if (item.TipoVehiculo == "Bicicleta" || item.TipoVehiculo == "Scooter")
+                                {
+                                    <i class="bi bi-bicycle me-1"></i>
+                                }
+                                else if (item.TipoVehiculo == "Motocicleta" || item.TipoVehiculo == "MotoElectrica")
+                                {
+
+                                    <i class="bi bi-scooter me-1"></i>
+                                }
+                                else
+                                {
+
+                                    <i class="bi bi-car-front-fill me-1"></i>
+                                }
+                                
+                                @item.TipoVehiculo
+                            </span>
+                        </td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <td><small class="text-muted">@item.UsuarioLogueado</small></td>
+                        }
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.IdVehiculo" class="btn btn-sm btn-outline-primary rounded-pill px-3">Ver</a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.IdVehiculo" class="btn btn-sm btn-outline-warning rounded-pill px-3 ms-1">Editar</a>
+                                <a asp-action="Delete" asp-route-id="@item.IdVehiculo" class="btn btn-sm btn-outline-danger rounded-pill px-3 ms-1">Eliminar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

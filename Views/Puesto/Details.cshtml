@@ -1,0 +1,81 @@
+﻿@model ParkID.Models.Puesto
+
+@{
+    ViewData["Title"] = "Detalles del Puesto";
+}
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Empresas/Vehículos *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Información del Puesto</h3>
+            <p class="mb-0" style="font-size: 13px;">Ficha técnica de la celda de parqueo</p>
+        </div>
+
+        @* Tarjeta de Consulta *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                
+                @* Campo Código del Puesto (Estilo Placa) *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Código de Ubicación</label>
+                    <div class="p-2 px-3 rounded-pill fw-bold text-center"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 16px; letter-spacing: 1px;">
+                        @Model.CodigoPuesto
+                    </div>
+                </div>
+                
+                @* Campo Zona *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Zona / Sección</label>
+                    <div class="p-2 px-3 rounded-pill text-center"
+                         style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #6f42c1; font-weight: 500;">
+                        @Model.Zona
+                    </div>
+                </div>
+
+                @* Campo Tipo de Vehículo *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Tipo de Vehículo Permitido</label>
+                    <div class="p-2 px-3 rounded-4 text-center"
+                         style="background-color: #edf2f7; border: 1px solid #e2e8f0; font-size: 14px; color: #4a5568;">
+                        <i class="bi bi-info-circle-fill me-1"></i> @Model.TipoVehiculo
+                    </div>
+                </div>
+
+                @* Estado del Puesto (Badge dinámico) *@
+                <div class="text-center mt-4">
+                    @if (Model.EstadoPuesto == "Disponible")
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #c6f6d5; color: #22543d; font-size: 11px;">
+                            <i class="bi bi-check-circle-fill me-1"></i> PUESTO DISPONIBLE
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #fed7d7; color: #822727; font-size: 11px;">
+                            <i class="bi bi-x-circle-fill me-1"></i> PUESTO OCUPADO
+                        </span>
+                    }
+                </div>
+
+                @* Botones de Acción - CORREGIDO: Se eliminó Editar y se centró Regresar *@
+                <div class="mt-4 pt-3 border-top text-center">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-5 shadow-sm fw-bold w-100"
+                           style="border: 1px solid #e2e8f0; font-size: 13px; color: #4a5568; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        ← Regresar al listado
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID del Registro: #@Model.IdPuesto | ParkID @DateTime.Now.Year
+        </p>
+    </div>
+</div>

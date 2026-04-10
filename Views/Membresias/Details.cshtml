@@ -1,0 +1,117 @@
+﻿@model ParkID.Models.Membresia
+
+@{
+    ViewData["Title"] = "Detalles de la Membresía";
+    var hoy = DateTime.Now;
+    bool estaVencida = Model != null && Model.FechaFin < hoy;
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Empresa *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Información de Suscripción</h3>
+            <p class="mb-0" style="font-size: 13px;">Datos registrados en el sistema</p>
+        </div>
+
+        @* Tarjeta de Consulta *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                
+                @* Campo Plan Contratado (Estilo Placa) *@
+                <div class="mb-3 text-center">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Plan Contratado</label>
+                    <div class="p-2 px-3 rounded-pill fw-bold text-center"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 16px;">
+                        @if (Model?.Tarifa != null)
+                        {
+                            <span>@Model.Tarifa.TipoVehiculo - @Model.Tarifa.TipoMembresia</span>
+                        }
+                    </div>
+                </div>
+
+                @* Campo Valor Total (Estilo Destacado) *@
+                <div class="mb-3 text-center">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Valor del Plan</label>
+                    <div class="p-2 px-3 rounded-pill text-center"
+                         style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #2f855a; font-weight: 700; font-size: 18px;">
+                        @{
+                            int diasHabiles = 0;
+                            for (var date = Model.FechaInicio.Date; date <= Model.FechaFin.Date; date = date.AddDays(1))
+                            {
+                                if (date.DayOfWeek != DayOfWeek.Saturday && date.DayOfWeek != DayOfWeek.Sunday) diasHabiles++;
+                            }
+                            string nombrePlan = Model.Tarifa?.TipoMembresia?.ToLower() ?? "";
+                            bool esPlanDia = nombrePlan.Contains("dia") || nombrePlan.Contains("día");
+                            decimal total = esPlanDia ? (decimal)(Model.Tarifa?.Valor ?? 0) * diasHabiles : (decimal)(Model.Tarifa?.Valor ?? 0);
+                        }
+                        @total.ToString("C0")
+                    </div>
+                    <small class="text-muted" style="font-size: 11px;">
+                        @(esPlanDia ? $"Calculado por {diasHabiles} días hábiles" : "Tarifa plana mensual")
+                    </small>
+                </div>
+
+                @* Fechas (Lado a lado estilo Vehículos) *@
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-bold" style="color: #4a5568; font-size: 12px;">Fecha Inicio</label>
+                        <div class="p-2 rounded-pill text-center shadow-sm" style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px;">
+                            @Model.FechaInicio.ToString("dd/MM/yyyy")
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-bold" style="color: #4a5568; font-size: 12px;">Vencimiento</label>
+                        <div class="p-2 rounded-pill text-center shadow-sm"
+                             style="background-color: @(estaVencida ? "#fff5f5" : "#f0fff4"); border: 1px solid @(estaVencida ? "#feb2b2" : "#9ae6b4"); color: @(estaVencida ? "#c53030" : "#2f855a"); font-size: 13px; font-weight: 700;">
+                            @Model.FechaFin.ToString("dd/MM/yyyy")
+                        </div>
+                    </div>
+                </div>
+
+                @* Campo Titular (Estilo Usuario de Empresa) *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Titular de la Cuenta</label>
+                    <div class="p-2 px-3 rounded-4"
+                         style="background-color: #fffaf0; border: 1px solid #feebc8; font-size: 12px; color: #7b341e; word-break: break-all;">
+                        <i class="bi bi-person-circle me-1"></i> @Model.UsuarioLogueado
+                    </div>
+                </div>
+
+                @* Estado de la Membresía *@
+                <div class="text-center mt-4">
+                    @if (Model.Estado == "Activo" && !estaVencida)
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #c6f6d5; color: #22543d; font-size: 11px;">
+                            <i class="bi bi-check-circle"></i> MEMBRESÍA ACTIVA
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill px-4 py-2" style="background-color: #fed7d7; color: #822727; font-size: 11px;">
+                            <i class="bi bi-exclamation-triangle"></i> VENCIDA / INACTIVA
+                        </span>
+                    }
+                </div>
+
+                @* Botón de Volver *@
+                <div class="mt-4 pt-2 border-top text-center">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4 shadow-sm"
+                           style="border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #4a5568;">
+                        ← Regresar a la lista
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID del Registro: #@Model.IdMembresia | ParkID @DateTime.Now.Year
+        </p>
+    </div>
+</div>

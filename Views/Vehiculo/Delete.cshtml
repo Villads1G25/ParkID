@@ -1,0 +1,71 @@
+﻿@model ParkID.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar Vehículo";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Detalles/Editar de ParkID *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con el degradado unificado de ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Eliminar Vehículo</h3>
+            <p class="mb-0" style="font-size: 13px;">¿Confirmas que deseas retirar este registro?</p>
+        </div>
+
+        @* Tarjeta de Confirmación *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4 text-center">
+                
+                @* Icono sutil de papelera *@
+                <div class="mb-3 text-muted">
+                    <i class="fas fa-trash-alt" style="font-size: 30px; opacity: 0.5;"></i>
+                </div>
+
+                <p class="text-dark fw-bold mb-1">¿Estás seguro?</p>
+                <p class="text-muted small mb-4">
+                    Se eliminarán de forma permanente los datos de:
+                </p>
+
+                @* Datos del Vehículo resaltados (Estilo Placa de Details) *@
+                <div class="mb-3">
+                    <div class="p-2 px-3 rounded-pill fw-bold"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 16px; letter-spacing: 1px;">
+                        @Model.Placa
+                    </div>
+                    <div class="mt-2 text-muted small">Categoría: @Model.TipoVehiculo</div>
+                </div>
+
+                @* Formulario de Eliminación *@
+                <form asp-action="Delete">
+                    @* IMPORTANTE: El ID correcto para Vehículo *@
+                    <input type="hidden" asp-for="IdVehiculo" />
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        @* Botón de Confirmar (Rojo ParkID) *@
+                        <button type="submit" class="btn btn-danger rounded-pill py-2 shadow-sm fw-bold"
+                                style="font-size: 14px; background-color: #dc3545; border: none;">
+                            Eliminar Registro
+                        </button>
+                        
+                        @* Botón Cancelar (Estilo volver uniforme) *@
+                        <a asp-action="Index" class="btn btn-light rounded-pill py-2 shadow-sm border"
+                               style="background-color: #f8fafc; color: #4a5568; font-size: 13px; font-weight: bold;">
+                            Cancelar y Volver
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID del Registro: #@Model.IdVehiculo | ParkID @DateTime.Now.Year
+        </p>
+
+    </div>
+</div>

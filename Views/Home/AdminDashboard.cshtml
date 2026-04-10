@@ -1,0 +1,280 @@
+﻿@{
+    ViewData["Title"] = "Panel de Control Operativo";
+}
+
+<div class="container-fluid mt-3 px-4" style="font-family: 'Inter', sans-serif; background-color: #f8f9fa;">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="welcome-banner shadow-sm p-3 text-white rounded-4" style="background: linear-gradient(90deg, #2b61ee 0%, #7e46f3 100%);">
+                <div class="d-flex align-items-center">
+                    <div class="ps-2">
+                        <h5 class="fw-bold mb-1" style="letter-spacing: -0.5px;">Bienvenido a ParkID: Gestión de Parqueaderos</h5>
+                        <p class="opacity-75 mb-0 small text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">Panel de Control Operativo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 p-3 rounded-3" style="border-left: 4px solid #6366f1 !important;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary fw-bold mb-1 text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">Total Clientes</p>
+                        <h4 class="fw-bold mb-0 text-dark">@ViewBag.TotalUsuarios</h4>
+                    </div>
+                    <div class="p-2 bg-light text-purple rounded-3">
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 p-3 rounded-3" style="border-left: 4px solid #0ea5e9 !important;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary fw-bold mb-1 text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">Membresías Activas</p>
+                        <h4 class="fw-bold mb-0 text-dark">@ViewBag.MembresiasActivas</h4>
+                    </div>
+                    <div class="p-2 bg-light text-blue rounded-3">
+                        <i class="bi bi-card-checklist fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 p-3 rounded-3" style="border-left: 4px solid #f59e0b !important;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary fw-bold mb-1 text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">Próximos Vencimientos</p>
+                        <h4 class="fw-bold mb-0 text-orange">@ViewBag.VencimientosProximos</h4>
+                    </div>
+                    <div class="p-2 bg-light text-orange rounded-3">
+                        <i class="bi bi-clock-history fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 p-3 rounded-3">
+                <h6 class="text-muted fw-bold mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">
+                    Estado del Parqueadero
+                </h6>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <p class="fw-bold mb-1">Automóviles</p>
+                        <small>Ocupados: @ViewBag.OcupadosCarros</small><br />
+                        <small>Disponibles: @ViewBag.DisponiblesCarros</small>
+                        <div class="progress mt-2">
+                            <div class="progress-bar"
+                                 style="width:@(ViewBag.TotalCarros == 0 ? 0 : (ViewBag.OcupadosCarros * 100 / ViewBag.TotalCarros))%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p class="fw-bold mb-1">Motocicletas</p>
+                        <small>Ocupados: @ViewBag.OcupadosMotos</small><br />
+                        <small>Disponibles: @ViewBag.DisponiblesMotos</small>
+                        <div class="progress mt-2">
+                            <div class="progress-bar"
+                                 style="width:@(ViewBag.TotalMotos == 0 ? 0 : (ViewBag.OcupadosMotos * 100 / ViewBag.TotalMotos))%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p class="fw-bold mb-1">Eco-Movilidad</p>
+                        <small>Ocupados: @ViewBag.OcupadosEco</small><br />
+                        <small>Disponibles: @ViewBag.DisponiblesEco</small>
+                        <div class="progress mt-2">
+                            <div class="progress-bar"
+                                 style="width:@(ViewBag.TotalEco == 0 ? 0 : (ViewBag.OcupadosEco * 100 / ViewBag.TotalEco))%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <h6 class="text-muted fw-bold mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">
+                Módulos de Gestión Central
+            </h6>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <a asp-controller="Vehiculo" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-danger text-white me-3">
+                                <i class="bi bi-car-front-fill"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Gestión de Vehículos</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Gestión de placas y tipos</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Puesto" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-secondary text-white me-3">
+                                <i class="bi bi-p-square-fill"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Gestión de Puestos</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Configurar celdas y secciones</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Empresas" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-warning text-white me-3">
+                                <i class="bi bi-building-fill"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Directorio de Empresas</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Gestión de convenios y sedes</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Clientes" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-dark text-white me-3">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Gestión de Clientes</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Administrar perfiles de usuario</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Membresias" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-primary text-white me-3">
+                                <i class="bi bi-card-list"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Control de Membresías</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Planes y suscripciones activas</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Tarifas" asp-action="Index" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-info text-white me-3">
+                                <i class="bi bi-tags-fill"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Tarifas</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Configurar precios del edificio</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Registro" asp-action="RegistroEntrada" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-success text-white me-3">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Ingreso Vehículos</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Registrar entrada</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="Registro" asp-action="RegistroSalida" class="text-decoration-none">
+                        <div class="module-card p-3 rounded-3 border bg-white shadow-sm d-flex align-items-center h-100">
+                            <div class="icon-box-modern bg-dark text-white me-3">
+                                <i class="bi bi-box-arrow-left"></i>
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark" style="font-size: 0.9rem;">Salida Vehículos</span>
+                                <small class="text-muted" style="font-size: 0.75rem;">Registrar salida</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <h6 class="text-muted fw-bold mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">Alertas</h6>
+            <div class="alert border shadow-sm bg-white rounded-3 p-3 mb-3">
+                <div class="d-flex align-items-center">
+                    <div class="spinner-grow spinner-grow-sm text-success me-3"></div>
+                    <div>
+                        <p class="fw-bold mb-0 text-dark" style="font-size: 0.9rem;">Servidor ParkID</p>
+                        <p class="mb-0 text-muted" style="font-size: 0.8rem;">Estado: Operativo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border shadow-sm rounded-3 p-3">
+                <div class="d-flex align-items-center text-primary">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <span class="fw-bold" style="font-size: 0.85rem;">Nota del Sistema</span>
+                </div>
+                <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">
+                    Rutas actualizadas para controladores en singular: <strong>Vehiculo</strong> y <strong>Puesto</strong>.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .module-card {
+        transition: all 0.3s ease;
+        border-radius: 12px !important;
+    }
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        border-color: #2b61ee !important;
+    }
+    .icon-box-modern {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 1.2rem;
+    }
+    .text-purple { color: #6f42c1; }
+    .text-blue { color: #0ea5e9; }
+    .text-orange { color: #f59e0b; }
+</style>

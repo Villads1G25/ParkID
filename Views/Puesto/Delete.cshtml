@@ -1,0 +1,73 @@
+﻿@model ParkID.Models.Puesto
+
+@{
+    ViewData["Title"] = "Eliminar Puesto";
+}
+
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Detalles/Editar *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con el degradado original de ParkID (Azul/Púrpura) *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Eliminar Puesto</h3>
+            <p class="mb-0" style="font-size: 13px;">¿Confirmas que deseas retirar esta celda?</p>
+        </div>
+
+        @* Tarjeta de Confirmación *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4 text-center">
+                
+                @* Icono sutil de advertencia/papelera *@
+                <div class="mb-3 text-muted">
+                    <i class="bi bi-exclamation-triangle" style="font-size: 30px; opacity: 0.5;"></i>
+                </div>
+
+                <p class="text-dark fw-bold mb-1">¿Estás seguro?</p>
+                <p class="text-muted small mb-4">
+                    Se eliminará permanentemente la configuración del puesto:
+                </p>
+
+                @* Datos del Puesto resaltados *@
+                <div class="mb-3">
+                    <div class="p-2 px-3 rounded-pill fw-bold"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 15px; letter-spacing: 1px;">
+                        @Model.CodigoPuesto
+                    </div>
+                    <div class="mt-2 text-muted small">
+                        Ubicación: @Model.Zona <br />
+                        Tipo: @Model.TipoVehiculo
+                    </div>
+                </div>
+
+                @* Formulario de Eliminación *@
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="IdPuesto" />
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        @* Botón de Confirmar *@
+                        <button type="submit" class="btn btn-danger rounded-pill py-2 shadow-sm fw-bold"
+                                style="font-size: 14px; background-color: #dc3545; border: none;">
+                            Eliminar Registro
+                        </button>
+                        
+                        @* Botón Cancelar *@
+                        <a asp-action="Index" class="btn btn-light rounded-pill py-2 shadow-sm border"
+                               style="background-color: #f8fafc; color: #4a5568; font-size: 13px; font-weight: bold;">
+                            Cancelar y Volver
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID del Registro: #@Model.IdPuesto | ParkID @DateTime.Now.Year
+        </p>
+
+    </div>
+</div>

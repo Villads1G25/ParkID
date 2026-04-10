@@ -1,0 +1,68 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh;">
+    <div class="card shadow border-0" style="width:420px; border-radius:16px;">
+        <div class="card-body p-4">
+            <h5 class="text-center fw-bold mt-3">Iniciar Sesión</h5>
+            <p class="text-center text-muted mb-4">
+                Ingresa tus credenciales para acceder
+            </p>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label">Correo Electrónico</label>
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <label asp-for="Input.Password" class="form-label">Contraseña</label>
+                        <a asp-page="./ForgotPassword" class="small">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           placeholder="••••••••" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <!-- Remember me -->
+                <div class="form-check mb-3">
+                    <input asp-for="Input.RememberMe" class="form-check-input" />
+                    <label asp-for="Input.RememberMe" class="form-check-label">
+                        Recordarme
+                    </label>
+                </div>
+
+                <!-- Botón -->
+                <button type="submit"
+                        class="btn w-100 text-white"
+                        style="background: linear-gradient(135deg, #5f5cff, #7a5cff); border:none;">
+                    Iniciar Sesión
+                </button>
+
+                <!-- Registro -->
+                <div class="text-center mt-3">
+                    <small>¿No tienes una cuenta?</small>
+                    <a asp-page="./Register">Regístrate aquí</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

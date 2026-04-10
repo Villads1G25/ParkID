@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Mi QR";
+}
+
+<div class="container mt-4 text-center">
+    <h2 class="fw-bold mb-4">Mi Código QR</h2>
+
+    @if (ViewBag.QRCode != null)
+    {
+        <img src="@ViewBag.QRCode" alt="QR del usuario" style="max-width:300px;" />
+    }
+    else
+    {
+        <p>No se pudo generar el QR.</p>
+    }
+
+    <br /><br />
+
+    <a asp-action="Index" class="btn btn-primary">Volver</a>
+</div>

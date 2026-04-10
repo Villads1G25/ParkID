@@ -1,0 +1,87 @@
+﻿@model ParkID.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del Cliente";
+}
+<div class="container mt-4" style="font-family: Arial, Helvetica, sans-serif;">
+
+    @* Contenedor centrado idéntico al de Empresas *@
+    <div style="max-width: 450px; margin: 0 auto;">
+
+        @* Encabezado con degradado ParkID *@
+        <div class="p-3 mb-3 text-white rounded-4 shadow"
+             style="background: linear-gradient(135deg, #3a8dff, #6f42c1); padding-top: 15px !important; padding-bottom: 15px !important;">
+            <h3 class="fw-bold mb-1" style="font-size: 20px;">Información del Cliente</h3>
+            <p class="mb-0" style="font-size: 13px;">Perfil registrado en el sistema</p>
+        </div>
+
+        @* Tarjeta de Consulta *@
+        <div class="card border-0 shadow rounded-4" style="background-color: #fdfdfd; border: 1px solid #eef2f6;">
+            <div class="card-body p-4">
+                
+                @* Nombre Completo (Estilo Principal) *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Nombre Completo</label>
+                    <div class="p-2 px-3 rounded-pill fw-bold text-center"
+                         style="background-color: #f0f4f8; border: 1px solid #cbd5e0; color: #2d3748; font-size: 16px; letter-spacing: 0.5px;">
+                        @Model.NombreCompleto
+                    </div>
+                </div>
+                
+                @* Documento de Identidad *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Identificación</label>
+                    <div class="p-2 px-3 rounded-pill text-center"
+                         style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #6f42c1; font-weight: 500; font-size: 14px;">
+                        @Model.TipoDocumento: @Model.Documento
+                    </div>
+                </div>
+
+                @* Empresa Vinculada *@
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Empresa / Local</label>
+                    <div class="p-2 px-3 rounded-pill text-center"
+                         style="background-color: #ebf4ff; border: 1px solid #bee3f8; color: #2b6cb0; font-weight: 600; font-size: 13px;">
+                        <i class="bi bi-building me-1"></i> @(Model.Empresa?.NombreEmpresa ?? "No asignada")
+                    </div>
+                </div>
+
+                @* Datos de Contacto (Agrupados) *@
+                <div class="row g-2 mb-3">
+                    <div class="col-12">
+                        <label class="form-label fw-bold" style="color: #4a5568; font-size: 13px;">Correo y Teléfono</label>
+                        <div class="p-3 rounded-4" style="background-color: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px;">
+                            <div class="mb-1 text-dark">
+                                <i class="bi bi-envelope-at me-2 text-primary"></i>@Model.Correo
+                            </div>
+                            <div class="text-muted">
+                                <i class="bi bi-telephone me-2 text-primary"></i>@Model.Telefono
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @* Estado del Perfil *@
+                <div class="text-center mt-4">
+                    <span class="badge rounded-pill px-4 py-2" style="background-color: #c6f6d5; color: #22543d; font-size: 11px;">
+                        <i class="bi bi-person-check-fill me-1"></i> PERFIL VALIDADO
+                    </span>
+                </div>
+
+                @* Botones de Acción - CORREGIDO: Se eliminó Editar y se ajustó Regresar *@
+                <div class="mt-4 pt-3 border-top text-center">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-5 shadow-sm fw-bold w-100"
+                           style="border: 1px solid #e2e8f0; font-size: 13px; color: #4a5568; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        ← Regresar al listado
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        
+        @* Pie de página pequeño *@
+        <p class="text-center mt-3 text-muted" style="font-size: 10px;">
+            ID Cliente: #@Model.IdCliente | ParkID @DateTime.Now.Year
+        </p>
+    </div>
+</div>
